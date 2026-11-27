@@ -375,3 +375,7 @@ main{padding:12px;gap:16px}
 @media print {#pages > .sheet {transform:none!important;}}
 
 @media screen {#pages.fit-preview:not(.measuring){overflow-x:hidden;}}
+
+/* V6.7.2 update notification */
+#updateDialog{width:min(420px,calc(100% - 32px));max-height:85vh;overflow:auto;border:1px solid #ddd;border-radius:18px;padding:24px;color:#253043;background:white;box-sizing:border-box}#updateDialog:not([open]){display:none!important}#updateDialog::backdrop{background:#18223499}#updateDialog button{width:100%;margin-top:8px}#applyUpdate{background:#253043;color:white}#updateError{color:#a33} .update-about{padding:16px;border-top:1px solid #ddd;margin-top:16px}
+@media print{#updateDialog,.update-about{display:none!important}}

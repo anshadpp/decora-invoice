@@ -17,7 +17,6 @@ $('historySearch').oninput=()=>{const q=$('historySearch').value.toLowerCase();d
 let touchX=0,touchY=0;$('pages').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY},{passive:true});$('pages').addEventListener('touchend',e=>{if(!mobileMedia.matches||$('zoom').value!=='fit')return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
 $('sharePage').onclick=()=>{$('exportDialog').close();exportPages('shareSingle')};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});$('installApp').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null}else alert('To install DECORA, use your browser menu: Install app or Add to Home Screen. On iPhone, use Safari Share → Add to Home Screen.')};
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline setup unavailable',e));
 
 $("desktopInstall").onclick=()=>$("installApp").click();
 const previewArea=document.querySelector('.preview-area');

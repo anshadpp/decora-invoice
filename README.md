@@ -37,3 +37,6 @@ Direct A4 PDF (raster images, not searchable text), separate PNG downloads, comb
 
 ### V6.7.1 — public GitHub Pages preview update
 Fixed-size invoice preview uses transform scaling rather than CSS zoom. Measurement and print remain unscaled. Offline cache version updated. No authentication or Cloudflare dependencies. Verify on affected iPhones after deployment.
+
+## V6.7.2 — update notifications
+Public GitHub Pages edition. On future releases update VERSION in sw.js and update-manager.js, version.json, index.html resource query versions and the FILES list. Deploy all files together. The waiting worker activates on user approval; current draft is saved using the existing draft storage. First upgrade from older versions requires reopening online. Old caches are deliberately retained to avoid breaking other open tabs; browser storage may grow over releases. No invoice storage is cleared. Live browser testing is required.
