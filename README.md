@@ -26,3 +26,10 @@ Note: invoice title remains a protected label; financial totals and work-item da
 
 ## V6.6 export reliability
 Direct A4 PDF (raster images, not searchable text), separate PNG downloads, combined PNG with adaptive dimensions, ZIP, and sharing. Export results provide explicit download links for Safari. Native print remains available. Browser/device testing is required; multiple automatic downloads may be blocked. Quality selector applies to the next export. Combined images below minimum resolution require separate images or ZIP.
+
+## V6.7 — Mobile preview compatibility
+- Disable automatic text inflation within invoice sheets, preserving template font sizes.
+- Explicitly hide the internal share-all dispatch button; retain its handler.
+- Three equal mobile tabs, compact preview controls, hide pagination for single-page invoices, and in-app expanded preview for iOS.
+- Existing CSS zoom retained to minimize export and pagination regressions; no export-engine or financial logic changes.
+- JavaScript syntax and archive checks performed. Browser navigation blocked in test environment; physical iPhone and Android validation required.

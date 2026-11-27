@@ -6,7 +6,7 @@ function rememberTabPosition(){if(mobileMedia.matches&&!restoring)tabPositions[m
 window.addEventListener('scroll',rememberTabPosition,{passive:true});
 window.resetMobileScroll=function(){tabPositions.edit=tabPositions.preview=tabPositions.history=0};
 window.mobileTab=function(tab){if(tab!==mobileMode)rememberTabPosition();mobileMode=tab;document.body.classList.remove('mobile-tab-edit','mobile-tab-preview','mobile-tab-history');document.body.classList.add('mobile-tab-'+tab);document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===tab)));if(tab==='preview'){flushPreview();window.mobilePreview()}if(mobileMedia.matches){const target=tabPositions[tab]||0;restoring=true;requestAnimationFrame(()=>requestAnimationFrame(()=>{window.scrollTo({top:Math.min(target,Math.max(0,document.documentElement.scrollHeight-innerHeight)),behavior:'instant'});restoring=false}))}};
-window.mobilePreview=function(){const root=$('pages');const z=$('zoom').value;const available=Math.max(1,root.getBoundingClientRect().width||root.clientWidth||document.documentElement.clientWidth);const scale=z==='fit'?Math.min(1,Math.max(.2,(available-4)/794)):Number(z);root.style.setProperty('--zoom',scale);[...root.children].forEach((p,i)=>p.classList.toggle('mobile-current',i===currentPage));};
+window.mobilePreview=function(){const root=$('pages');const z=$('zoom').value;const available=Math.max(1,root.getBoundingClientRect().width||root.clientWidth||document.documentElement.clientWidth);const scale=z==='fit'?Math.min(1,Math.max(.2,(available-4)/794)):Number(z);root.style.setProperty('--zoom',scale);document.querySelector('.preview-controls').classList.toggle('single-page',root.children.length<=1);[...root.children].forEach((p,i)=>p.classList.toggle('mobile-current',i===currentPage));};
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>mobileTab(b.dataset.tab));
 const oldPageControls=pageControls;pageControls=function(){oldPageControls();window.mobilePreview()};
 const oldGo=go;go=function(d){if(mobileMedia.matches){currentPage=Math.max(0,Math.min($('pages').children.length-1,currentPage+d));pageControls()}else oldGo(d)};
@@ -20,4 +20,17 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installProm
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('Offline setup unavailable',e));
 
 $("desktopInstall").onclick=()=>$("installApp").click();
-$("fullPreview").onclick=async()=>{const area=document.querySelector(".preview-area");if(document.fullscreenElement){await document.exitFullscreen();return}if(area.requestFullscreen){try{await area.requestFullscreen()}catch{ $("status").textContent="Full-screen mode is unavailable in this browser."}}else $("status").textContent="Full-screen mode is unavailable in this browser."};
+const previewArea=document.querySelector('.preview-area');
+const fullButton=$('fullPreview');
+let expandedScroll=0;
+function expandedPreview(open){
+ if(open){expandedScroll=window.scrollY;document.body.classList.add('preview-expanded');}
+ else {document.body.classList.remove('preview-expanded');requestAnimationFrame(()=>window.scrollTo(0,expandedScroll));}
+ fullButton.textContent=open?'× Close full-screen preview':'⛶ Full-screen preview';
+ fullButton.setAttribute('aria-expanded',String(open));
+ requestAnimationFrame(()=>window.mobilePreview());
+}
+fullButton.setAttribute('aria-expanded','false');
+fullButton.onclick=()=>expandedPreview(!document.body.classList.contains('preview-expanded'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('preview-expanded'))expandedPreview(false)});
+mobileMedia.addEventListener('change',()=>{if(!mobileMedia.matches&&document.body.classList.contains('preview-expanded'))expandedPreview(false)});
