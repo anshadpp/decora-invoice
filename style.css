@@ -360,3 +360,18 @@ main{padding:12px;gap:16px}
  body.preview-expanded .preview-fullscreen {position:sticky;top:0;z-index:2;background:white;}
  body.preview-expanded .mobile-bottom,body.preview-expanded .mobile-tabs {visibility:hidden;}
 }
+
+/* V6.7.1: keep document layout independent of visual preview scaling. */
+@media screen {
+ #pages:not(.measuring) > .sheet {
+  zoom:1 !important; transform:scale(var(--zoom,1)); transform-origin:top left;
+  margin-left:max(0px,calc((100% - var(--preview-width,794px))/2));
+  margin-right:0; margin-bottom:calc(var(--preview-height,1123px) - 1123px + 18px);
+  flex-shrink:0;
+ }
+ #pages:not(.measuring) {width:100%;overflow:auto;}
+ #pages.measuring > .sheet {transform:none!important;zoom:1!important;margin:0!important;}
+}
+@media print {#pages > .sheet {transform:none!important;}}
+
+@media screen {#pages.fit-preview:not(.measuring){overflow-x:hidden;}}

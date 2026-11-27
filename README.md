@@ -33,3 +33,7 @@ Direct A4 PDF (raster images, not searchable text), separate PNG downloads, comb
 - Three equal mobile tabs, compact preview controls, hide pagination for single-page invoices, and in-app expanded preview for iOS.
 - Existing CSS zoom retained to minimize export and pagination regressions; no export-engine or financial logic changes.
 - JavaScript syntax and archive checks performed. Browser navigation blocked in test environment; physical iPhone and Android validation required.
+
+
+### V6.7.1 — public GitHub Pages preview update
+Fixed-size invoice preview uses transform scaling rather than CSS zoom. Measurement and print remain unscaled. Offline cache version updated. No authentication or Cloudflare dependencies. Verify on affected iPhones after deployment.
