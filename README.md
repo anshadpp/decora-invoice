@@ -1,4 +1,4 @@
-# DECORA V6.5
+# DECORA V6.6
 
 Work Particulars editor cards now have numbered headers, header-level remove controls, compact responsive fields, and a consistent red outlined remove action for subtotal/total and other removable layout rows. Existing calculations, printed invoice renderer, templates and backup formats are unchanged.
 
@@ -23,3 +23,6 @@ Note: invoice title remains a protected label; financial totals and work-item da
 - Preserves the same field bindings, payment deletion callback, recalculation, invoice layout, stored data, template designer, Classic invoice, and exports.
 - Screen-only CSS scoped to #advances; no invoice paper or print styles changed.
 - Automated syntax/archive checks performed; browser/mobile regression testing still required.
+
+## V6.6 export reliability
+Direct A4 PDF (raster images, not searchable text), separate PNG downloads, combined PNG with adaptive dimensions, ZIP, and sharing. Export results provide explicit download links for Safari. Native print remains available. Browser/device testing is required; multiple automatic downloads may be blocked. Quality selector applies to the next export. Combined images below minimum resolution require separate images or ZIP.
